@@ -1,8 +1,24 @@
-# ocidiff
+<h1 align="center">ocidiff</h1>
 
-[![CI](https://github.com/ma7bor/ocidiff/actions/workflows/ci.yml/badge.svg)](https://github.com/ma7bor/ocidiff/actions/workflows/ci.yml)
+<p align="center">
+  <b>Differential testing for OCI container runtimes.</b><br>
+  Run the same bundles through runc, crun and youki, and see where they disagree.
+</p>
 
-Run the same OCI bundles through runc, crun and youki, and see where they disagree.
+<p align="center">
+  <a href="https://github.com/ma7bor/ocidiff/actions/workflows/ci.yml"><img src="https://github.com/ma7bor/ocidiff/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License: Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/go-1.24%2B-00ADD8?logo=go" alt="Go 1.24+">
+  <img src="https://img.shields.io/badge/runtimes-runc%20%7C%20crun%20%7C%20youki-informational" alt="Runtimes: runc, crun, youki">
+  <img src="https://img.shields.io/badge/rootless-yes-success" alt="Rootless">
+</p>
+
+<p align="center">
+  <img src="demo/ocidiff-demo.gif" alt="ocidiff runs three cases through runc, crun and youki: a sysctl only crun applies, a swap limit only youki accepts, and tmpfs options crun reads in the opposite order" width="900">
+</p>
+
+**18 of 110 cases differ** between runc 1.6, crun 1.31 and youki 0.8, and several are bugs
+already reported upstream ([see below](#what-it-found)). One of them is the example here:
 
 ```console
 $ ocidiff -run 'dummy0/100'
@@ -88,6 +104,8 @@ Any runtime with runc's command line (`--root`, `run --bundle`, `delete --force`
 
 The probe is ocidiff itself, built static: each bundle's rootfs holds only `/probe`, so no
 image is downloaded.
+
+The GIF at the top is recorded by `demo/record.sh` (rootless; needs asciinema and agg).
 
 ## Limits
 
